@@ -1,6 +1,9 @@
 # Build the entire site by default
 .DEFAULT_GOAL := all
 
+NODE_IMAGE := node:26.15.1-trixie-slim
+WRANGLER_VERSION := 4.176.2
+
 # Run commands inside the sitegen container
 export SITEGEN=docker run --rm -v $(shell pwd):/root sitegen
 
@@ -12,7 +15,7 @@ export CLOUDFLARE_API_TOKEN
 # Build the Docker image with the tool chain
 .PHONY: docker
 docker:
-	docker build docker -t sitegen
+	docker build --build-arg NODE_IMAGE=$(NODE_IMAGE) -t sitegen docker
 
 # Remove generated output
 .PHONY: clean
@@ -58,7 +61,7 @@ minify:
 	echo '```html' > sample.md
 	echo "OHAI" >> sample.md
 	echo '```' >> sample.md
-	$(SITEGEN) pandoc --template=highlighting-css.template sample.md -o highlighting.css
+	$(SITEGEN) pandoc -t html --template=highlighting-css.template sample.md -o highlighting.css
 	rm sample.md
 	cat highlighting.css >> style.css
 	$(SITEGEN) minify style.css -o public/style.css
@@ -85,10 +88,10 @@ deploy:
 	docker run --rm -it \
 		-v "$(shell pwd)":/workspace \
 		-w /workspace \
-		-e CLOUDFLARE_ACCOUNT_ID=$(CLOUDFLARE_ACCOUNT_ID) \
-		-e CLOUDFLARE_API_TOKEN=$(CLOUDFLARE_API_TOKEN) \
-		node:22 \
-		npx --yes wrangler pages deploy public --project-name=www-jillesvangurp --branch=master
+		-e CLOUDFLARE_ACCOUNT_ID \
+		-e CLOUDFLARE_API_TOKEN \
+		$(NODE_IMAGE) \
+		npx --yes wrangler@$(WRANGLER_VERSION) pages deploy public --project-name=www-jillesvangurp --branch=master
 
 # Build everything
 .PHONY: all

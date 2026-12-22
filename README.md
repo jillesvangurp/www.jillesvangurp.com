@@ -17,7 +17,10 @@ Feel free to copy and adapt as you need; this setup is deliberately minimal.
 
 ## Tool chain
 
-All tooling runs inside a Docker container so nothing (except for docker) needs to be installed locally.
+The build requires Make and Docker with BuildKit on ARM64 or AMD64.
+The Makefile selects the Node.js image for both the build and Cloudflare
+deployment and sets the Wrangler version. The Dockerfile pins the CSS tools,
+minify and Pandoc, including the checksum for each Pandoc archive.
 
 - **Pandoc** for converting Markdown to HTML
 - **Node.js** tooling for PostCSS and Tailwind CSS
