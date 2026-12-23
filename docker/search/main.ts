@@ -1,5 +1,6 @@
 import './main.css'
 import markup from './dialog.html?raw'
+import workerUrl from './worker.ts?worker&url'
 import type { Reply, Result, Search } from './rank.ts'
 
 const opener = document.querySelector<HTMLButtonElement>('#open-search')!
@@ -76,7 +77,7 @@ function render(append = false) {
 
 function getWorker() {
   if (worker) return worker
-  worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })
+  worker = new Worker(workerUrl + new URL(import.meta.url).search, { type: 'module' })
   worker.onmessage = ({ data }: MessageEvent<Reply>) => {
     if (data.id !== id) return
     results = data.results

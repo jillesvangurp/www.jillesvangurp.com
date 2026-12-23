@@ -8,7 +8,8 @@ import { createEncoder, dimensions } from './model.ts'
 
 const root = '/root/public'
 const assets = root + '/search/'
-const corpus: Corpus & { vectorFile: string } = JSON.parse(gunzipSync(readFileSync(assets + 'corpus.gz')).toString())
+const compressed = readFileSync(assets + 'corpus.gz')
+const corpus: Corpus & { vectorFile: string } = JSON.parse(gunzipSync(compressed).toString())
 const lexical = lexicalIndex(corpus)
 const model = readFileSync(assets + 'model.bin')
 const encode = createEncoder(JSON.parse(readFileSync(assets + 'tokenizer.json', 'utf8')), Uint8Array.from(model).buffer)
@@ -32,6 +33,23 @@ test('the bundled UI and indexed links resolve, including encoded PDF names', ()
   assert.ok(pdfs.filter(pdf => corpus.passages.some(p => p.page && corpus.sources[p.doc] === pdf)).length >= 42)
   assert.ok(!corpus.passages.some(p => /[\x00-\x1f\ufffe]/.test(p.text)))
   assert.equal(new Set(corpus.sources.map(s => s.url)).size, corpus.sources.length)
+})
+
+test('pages reference the search version for this bundle and corpus', () => {
+  const version = createHash('sha256').update(readFileSync(assets + 'main.js')).update(compressed).digest('hex').slice(0, 16)
+  for (const file of readdirSync(root, { recursive: true, encoding: 'utf8' })) {
+    if (/^(blog\/)?[^/]+\.html$/.test(file)) {
+      assert.ok(readFileSync(root + '/' + file, 'utf8').includes(`src="/search/main.js?v=${version}"`), file)
+    }
+  }
+})
+
+test('a name near the end of the review is searchable in both modes', async () => {
+  const query = 'alan kay'
+  const hits = await lexical(query)
+  for (const results of [combine(corpus, query, hits), combine(corpus, query, hits, vector(encode(query)!))]) {
+    assert.ok(results.some(r => r.url === '/blog/2026-12-23-the-last-two-years-in-review.html' && r.excerpt.includes('Alan Kay')))
+  }
 })
 
 test('lexical search handles a project name, prefix and no match', async () => {

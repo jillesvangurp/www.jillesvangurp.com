@@ -60,6 +60,9 @@ The generator quantizes the model and embeds passages using the same
 encoder as the browser. The browser only downloads the model for hybrid
 queries. Keyword results work while it loads or if the download fails.
 All search assets come from this site and queries stay in the browser.
+The build hashes the search script and compressed corpus together. Each
+page passes this version through the script and worker URLs to the corpus
+request, so a newly published article is searchable on the next page load.
 
 After editing the search code, run `make docker search` against an existing
 rendered site, then `make check`. For content or template changes, use

@@ -130,5 +130,15 @@ writeFileSync(output + 'model.bin', new Uint8Array(bytes))
 copyFileSync(tokenizer, output + 'tokenizer.json')
 copyFileSync('NOTICE.txt', output + 'NOTICE.txt')
 copyFileSync('node_modules/@huggingface/tokenizers/LICENSE', output + 'tokenizers-LICENSE.txt')
-writeFileSync(output + 'corpus.gz', gzipSync(JSON.stringify({ ...corpus, vectorFile })))
+const compressed = gzipSync(JSON.stringify({ ...corpus, vectorFile }))
+writeFileSync(output + 'corpus.gz', compressed)
+
+// HTML is revalidated on navigation, but browsers cache JS and gzip files for hours.
+// Change their URLs together whenever the search UI or the indexed content changes.
+const version = createHash('sha256').update(readFileSync(output + 'main.js')).update(compressed).digest('hex').slice(0, 16)
+for (const file of files.filter(f => /^(blog\/)?[^/]+\.html$/.test(f))) {
+  const html = readFileSync(root + file, 'utf8')
+  const updated = html.replace(/src="\/search\/main\.js(?:\?v=[a-f0-9]+)?"/, `src="/search/main.js?v=${version}"`)
+  if (updated !== html) writeFileSync(root + file, updated)
+}
 console.log(`Indexed ${corpus.sources.length} sources including ${seen.size} unique PDFs in ${corpus.passages.length} passages`)

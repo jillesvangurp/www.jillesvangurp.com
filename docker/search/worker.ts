@@ -8,7 +8,7 @@ async function asset(file: string) {
 }
 
 async function loadCorpus() {
-  const response = await asset('corpus.gz')
+  const response = await asset('corpus.gz' + self.location.search)
   const stream = response.body!.pipeThrough(new DecompressionStream('gzip'))
   const corpus: Corpus & { vectorFile: string } = await new Response(stream).json()
   return { corpus, search: lexicalIndex(corpus) }
