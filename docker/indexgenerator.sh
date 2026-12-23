@@ -4,6 +4,9 @@ export HEADER=$(cat index-header.md)
 
 echo "$HEADER" > _index.md
 
+# Pages ignores .htaccess. Match only known posts so asset paths stay intact.
+: > public/_redirects
+
 current_year="-"
 for name in $(find articles -type f -exec basename {} \; | sort -ur | sed 's/\.md//'); do
   year=$(echo $name | sed -E 's/([0-9]{4})-([0-9]{2})-([0-9]{2})-(.*)/\1/')
@@ -16,6 +19,10 @@ for name in $(find articles -type f -exec basename {} \; | sort -ur | sed 's/\.m
   fi
   current_year=$year
   echo "- [$nice_title](/$year/$month/$day/$title)" >> _index.md
+  for prefix in "" /blog; do
+    legacy="$prefix/$year/$month/$day/$title"
+    printf '%s /blog/%s 301\n' "$legacy" "$name" "$legacy/" "$name" >> public/_redirects
+  done
 
 done
 
