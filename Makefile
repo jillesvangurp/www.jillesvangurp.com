@@ -53,7 +53,7 @@ stop:
 # Build and minify the CSS bundle
 .PHONY: minify
 minify:
-	$(SITEGEN) postcss tailwind.css -o style.css
+	$(SITEGEN) postcss tailwind.css > style.css
 
 	rm -rf node_modules
 	echo '```html' > sample.md
