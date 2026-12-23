@@ -11,6 +11,7 @@ Feel free to copy and adapt as you need; this setup is deliberately minimal.
 - Markdown articles and pages rendered with Pandoc templates
 - Syntax highlighting for fenced code blocks
 - Automatic sitemap, blog index, recent posts list and Atom feed
+- Local hybrid search over posts, pages and PDF publications
 - Tailwind CSS styling with minified output
 - Shell scripts launch sub processes to speed things up.
 - Uses docker to remove the need to install a lot of tools.
@@ -38,6 +39,32 @@ The Makefile calls several helper scripts in `docker/`:
 - `docker/sitemap.mjs`  generate `sitemap.xml` and `robots.txt` using the final Cloudflare Pages URLs
 - `docker/atom.sh`  generate the Atom feed
 - `docker/check.py`  check the sitemap, Atom feed and generated files
+
+## Search
+
+Click **Search** or press `/` or `Ctrl/⌘ K`. Try `design erosion`, filter to
+**PDFs**, then open a match to jump to the page in a compatible PDF viewer.
+Use **Keywords** for literal searches. Hybrid search is the default.
+
+`make all` runs `make search` after rendering the site. Vite builds the
+TypeScript UI and worker in `docker/search/`. The generator reads the main
+content of each page, skips the blog listing and uses PDFium to extract
+page text. Identical PDFs share a result. Files without a readable text
+layer use their publication citation or title. There is no OCR step.
+
+The worker builds a Querylight BM25 index from the compressed passages.
+It combines keyword and vector ranks per document, so one thesis cannot
+fill the results. The Docker image pins the tokenizer and weights for
+[Model2Vec potion-base-8M](https://huggingface.co/minishlab/potion-base-8M).
+The generator quantizes the model and embeds passages using the same
+encoder as the browser. The browser only downloads the model for hybrid
+queries. Keyword results work while it loads or if the download fails.
+All search assets come from this site and queries stay in the browser.
+
+After editing the search code, run `make docker search` against an existing
+rendered site, then `make check`. For content or template changes, use
+`make all` first. Use `make run` to preview at http://localhost:8080
+and `make stop` when done.
 
 ## Usage
 

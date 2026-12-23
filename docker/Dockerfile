@@ -21,3 +21,12 @@ WORKDIR /root
 COPY --from=pandoc /tmp/pandoc /usr/local/bin/
 COPY --from=tdewolff/minify:v2.25.0 /usr/bin/minify /usr/local/bin/
 COPY *.sh /usr/local/bin/
+
+# Pinned Model2Vec weights and tokenizer. The site serves a quantized copy.
+ADD --checksum=sha256:f65d0f325faadc1e121c319e2faa41170d3fa07d8c89abd48ca5358d9a223de2 \
+    https://huggingface.co/minishlab/potion-base-8M/resolve/bf8b056651a2c21b8d2565580b8569da283cab23/model.safetensors /opt/model/model.safetensors
+ADD --checksum=sha256:e67e803f624fb4d67dea1c730d06e1067e1b14d830e2c2202569e3ef0f70bb50 \
+    https://huggingface.co/minishlab/potion-base-8M/resolve/bf8b056651a2c21b8d2565580b8569da283cab23/tokenizer.json /opt/model/tokenizer.json
+COPY search/package*.json /opt/search/
+RUN npm ci --prefix /opt/search --ignore-scripts --no-audit --no-fund
+COPY search/ /opt/search/

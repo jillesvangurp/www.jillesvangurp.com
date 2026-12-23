@@ -1,0 +1,38 @@
+<dialog id="site-search" aria-label="Search this site">
+  <div class="search-bar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="22" height="22" aria-hidden="true">
+      <circle cx="10" cy="10" r="7"></circle>
+      <path d="m15 15 6 6"></path>
+    </svg>
+    <input type="search" aria-label="Search posts, pages and PDFs" placeholder="Search posts, pages and PDFs" maxlength="160" autocomplete="off" autofocus>
+    <button type="button" class="close-search" aria-label="Close search">Esc</button>
+  </div>
+  <div class="search-options">
+    <div role="group" aria-label="Filter results">
+      <button data-filter="" aria-pressed="true">All</button>
+      <button data-filter="Post" aria-pressed="false">Posts</button>
+      <button data-filter="PDF" aria-pressed="false">PDFs</button>
+      <button data-filter="Page" aria-pressed="false">Pages</button>
+    </div>
+    <select aria-label="Search mode" title="Hybrid combines keyword and semantic matches">
+      <option value="hybrid">Hybrid</option>
+      <option value="lexical">Keywords</option>
+    </select>
+  </div>
+  <div class="search-scroll">
+    <div class="search-examples">
+      <h2>Try a search</h2>
+      <button>Kotlin</button>
+      <button>Software architecture</button>
+      <button>Elasticsearch</button>
+      <button>Design erosion</button>
+    </div>
+    <div class="search-status" role="status"></div>
+    <div class="search-results"></div>
+    <button class="more-results" hidden>Show more results</button>
+  </div>
+  <div class="search-footer">
+    <span><kbd>↑</kbd> <kbd>↓</kbd> Navigate &nbsp; <kbd>Enter</kbd> Open</span>
+    <a href="https://querylight.tryformation.com/">Powered by Querylight</a>
+  </div>
+</dialog>

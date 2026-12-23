@@ -1,0 +1,20 @@
+{
+  "name": "jillesvangurp-site-search",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build && node generate.ts",
+    "test": "node --test search.test.ts"
+  },
+  "dependencies": {
+    "@huggingface/tokenizers": "0.3.0",
+    "@hyzyla/pdfium": "3.0.1",
+    "@tryformation/querylight-ts": "0.11.0",
+    "cheerio": "1.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2",
+    "vite": "8.4.5"
+  }
+}

@@ -69,6 +69,11 @@ minify:
 sitemap:
 	$(SITEGEN) node docker/sitemap.mjs
 
+# Bundle the search UI and index the rendered site
+.PHONY: search
+search:
+	$(SITEGEN) npm --prefix /opt/search run build
+
 # Create the Atom feed
 .PHONY: atom
 atom:
@@ -77,6 +82,7 @@ atom:
 # Check generated output without installing an XML parser on the host
 .PHONY: check
 check:
+	$(SITEGEN) npm --prefix /opt/search test
 	docker run --rm -v "$(CURDIR)":/site:ro -w /site python:3.14-alpine python docker/check.py
 
 # Deploy to Cloudflare Pages
@@ -94,4 +100,4 @@ deploy:
 
 # Build everything
 .PHONY: all
-all: docker clean pages blog sitemap atom minify
+all: docker clean pages blog sitemap atom minify search
