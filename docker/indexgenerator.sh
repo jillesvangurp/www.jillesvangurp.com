@@ -4,7 +4,7 @@ export HEADER=$(cat index-header.md)
 
 echo "$HEADER" > _index.md
 
-# Pages ignores .htaccess. Match only known posts so asset paths stay intact.
+# Redirect only known posts so asset paths stay intact.
 : > public/_redirects
 
 current_year="-"

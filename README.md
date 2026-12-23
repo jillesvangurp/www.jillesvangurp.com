@@ -35,8 +35,9 @@ The Makefile calls several helper scripts in `docker/`:
 - `docker/pd-pages.sh`  generate static pages and sidebar
 - `docker/pd-articles.sh`  convert blog articles to HTML
 - `docker/indexgenerator.sh`  build the blog index page
-- `docker/sitemap.sh`  create `sitemap.xml` and `robots.txt`
+- `docker/sitemap.mjs`  generate `sitemap.xml` and `robots.txt` using the final Cloudflare Pages URLs
 - `docker/atom.sh`  generate the Atom feed
+- `docker/check.py`  check the sitemap, Atom feed and generated files
 
 ## Usage
 
@@ -45,12 +46,25 @@ Build the container and generate the site:
 ```bash
 make docker    # build the container with the tool chain
 make all       # generate the site into public/
+make check     # validate the generated site
 ```
 
-Deploying is project specific. Adjust the `deploy` target in the Makefile
-and run:
+## Deployment
+
+The [Cloudflare Pages workflow](.github/workflows/pages.yml) runs the Docker
+build and checks on pull requests and pushes to `master`. A successful push
+to `master` publishes `public/` to the `www-jillesvangurp` Pages project.
+You can also run the workflow manually on `master` to redeploy.
+
+Set `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` as GitHub Actions
+repository secrets. Only the deployment step receives them.
+
+For a manual deployment from a clean checkout, set the same variables in
+the environment or in `~/.cloudflare`, then run the following commands.
 
 ```bash
+make all
+make check
 make deploy
 ```
 

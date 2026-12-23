@@ -26,8 +26,6 @@ clean:
 .PHONY: pages
 pages:
 	mkdir -p public/blog
-	# link so we can develop
-	cp .htaccess public
 	cp -R static public
 	cp -R wp-content public
 	$(SITEGEN) pd-pages.sh
@@ -69,34 +67,31 @@ minify:
 # Generate sitemap.xml and robots.txt
 .PHONY: sitemap
 sitemap:
-	$(SITEGEN) sitemap.sh
+	$(SITEGEN) node docker/sitemap.mjs
 
 # Create the Atom feed
 .PHONY: atom
 atom:
 	$(SITEGEN) atom.sh
 
-# Upload the generated site to the server
-.PHONY: deploy-old
-deploy-old:
-	rsync -azpv --exclude maven* --exclude bmath --delete-after  public/* jillesvangurpcom@ftp.jillesvangurp.com:/srv/home/jillesvangurpcom/domains/jillesvangurp.com/htdocs/www
-	rsync -azpv --delete-after  public/.htaccess jillesvangurpcom@ftp.jillesvangurp.com:/srv/home/jillesvangurpcom/domains/jillesvangurp.com/htdocs
+# Check generated output without installing an XML parser on the host
+.PHONY: check
+check:
+	docker run --rm -v "$(CURDIR)":/site:ro -w /site python:3.14-alpine python docker/check.py
 
 # Deploy to Cloudflare Pages
 .PHONY: deploy
 deploy:
-	docker run --rm -it \
-		-v "$(shell pwd)":/workspace \
+	docker run --rm \
+		-v "$(CURDIR)/public":/workspace/public:ro \
 		-w /workspace \
 		-e CLOUDFLARE_ACCOUNT_ID \
 		-e CLOUDFLARE_API_TOKEN \
 		$(NODE_IMAGE) \
-		npx --yes wrangler@$(WRANGLER_VERSION) pages deploy public --project-name=www-jillesvangurp --branch=master
+		sh -ec 'npx --yes wrangler@$(WRANGLER_VERSION) whoami >/dev/null && \
+		  npx --yes wrangler@$(WRANGLER_VERSION) pages deploy public \
+		    --project-name=www-jillesvangurp --branch=master --commit-hash=$(shell git rev-parse HEAD)'
 
 # Build everything
 .PHONY: all
 all: docker clean pages blog sitemap atom minify
-
-
-
-
