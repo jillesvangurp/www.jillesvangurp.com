@@ -146,7 +146,11 @@ document.addEventListener('keydown', event => {
     return
   }
   const shortcut = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k'
-  if (shortcut || (event.key === '/' && !target.matches('input, textarea, select, [contenteditable]'))) {
+  // Firefox can still dispatch a key to the input just after the dialog closes.
+  const slash = event.key === '/' && (dialog.contains(target)
+    ? !dialog.open || target !== input
+    : !target.isContentEditable && !target.matches('input, textarea, select'))
+  if (shortcut || slash) {
     event.preventDefault()
     openSearch()
     return
