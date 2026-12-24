@@ -53,16 +53,13 @@ stop:
 # Build and minify the CSS bundle
 .PHONY: minify
 minify:
-	$(SITEGEN) postcss tailwind.css > style.css
-
+	# Keep CSS writes and reads together so bind mount caching can't leave an empty bundle.
+	$(SITEGEN) sh -ec 'postcss tailwind.css > style.css; \
+		printf "~~~html\nOHAI\n~~~\n" | pandoc -f markdown -t html --template=highlighting-css.template -o highlighting.css; \
+		cat highlighting.css >> style.css; \
+		minify style.css -o public/style.css; \
+		test -s public/style.css'
 	rm -rf node_modules
-	echo '```html' > sample.md
-	echo "OHAI" >> sample.md
-	echo '```' >> sample.md
-	$(SITEGEN) pandoc -t html --template=highlighting-css.template sample.md -o highlighting.css
-	rm sample.md
-	cat highlighting.css >> style.css
-	$(SITEGEN) minify style.css -o public/style.css
 
 # Generate sitemap.xml and robots.txt
 .PHONY: sitemap

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html$if(lang)$ lang="$lang$" $endif$$if(dir)$ dir="$dir$" $endif$>
+<html lang="$if(lang)$$lang$$else$en$endif$"$if(dir)$ dir="$dir$"$endif$>
 
   <head>
     <title>$title$</title>
@@ -25,50 +25,48 @@
     $if(image)$
     <meta property="og:image" content="..$image$" />
     $else$
-    <meta property="og:image" content="https://www.jillesvangurp.com/static/jilles.jpg" />
+    <meta property="og:image" content="https://www.jillesvangurp.com/static/jilles.webp" />
     $endif$
     $if(description)$
     <meta property="og:description" content="$description$" />
     $endif$
+    $if(publishdate)$
     <meta property="og:article:published_time" content="$publishdate$" />
+    $endif$
     <link rel="stylesheet" href="../style.css" type="text/css" />
     <link rel="stylesheet" href="/search/main.css">
     <script type="module" src="/search/main.js"></script>
     <link href="atom.xml" type="application/atom+xml" rel="alternate" title="Sitewide Atom feed" />
   </head>
 
-  <body class="bg-slate-500">
-    <div id="outer" class="bg-gray-50 lg:w-[480px] xl:w-[900px] mx-auto my-5 flex flex-col border-s-0 rounded-lg shadow-xl">
-      <nav>
+  <body>
+    <div id="outer">
+      <nav aria-label="Main">
         $navigation$
       </nav>
-      <header>
-        <h1 class="w-full text-center mt-10">$title$</h1>
-        $if(image)$
-        <img src="..$image$" />
-        $endif$
-        <div class="mx-10"><b>$publishdate$</b></p>
-      </header>
-
-      <div id="inner" class="md:flex md:flex-row-reverse w-full">
-        <div id="center-column" class="lg:w-max px-10 py-5 m-5">
-          <section id="main-content">
-            $for(include-before)$
-            $include-before$
-            $endfor$
-            $body$
-            $for(include-after)$
-            $include-after$
-            $endfor$
-          </section>
+      <main>
+        <header>
+          <h1>$title$</h1>
+          $if(publishdate)$
+          <time datetime="$publishdate$">$publishdate$</time>
+          $endif$
+          $if(image)$
+          <img class="cover" src="..$image$" alt="">
+          $endif$
+        </header>
+        <div id="main-content">
+          $for(include-before)$
+          $include-before$
+          $endfor$
+          $body$
+          $for(include-after)$
+          $include-after$
+          $endfor$
         </div>
-      </div>
+      </main>
       <footer>
         $footer$
       </footer>
     </div>
   </body>
-
-  </html>
-
-  BF6D7XYD
+</html>

@@ -1,10 +1,10 @@
 ---
 title: Jilles van Gurp
 author: Jilles van Gurp
+portrait: /static/jilles.webp
 ---
-<img class="float-right border-0 rounded-lg shadow-xl hover:shadow-2xl w-32 h-32 xl:w-72 xl:h-72" alt="Jilles van Gurp photo" src="https://www.jillesvangurp.com/static/jilles.jpg" id="selfie"/>
 
-**CTO@FORMATION, consultant**, Berlin, Germany
+**CTO@FORMATION, consultant**, Berlin,&nbsp;Germany
 
 Experienced tech entrepreneur and CTO with a track record of driving innovation and leading top-tier technology teams.
 
