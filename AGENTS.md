@@ -4,7 +4,8 @@
 - Prereq: Docker running. No local Node/Pandoc installs are needed; all tooling runs inside containers.
 - Build tool image once (or after edits in `docker/`): `make docker`.
 - Full site rebuild: `make all` (invokes dockerized pandoc/postcss/tailwind) and writes output to `public/`.
-- Preview locally: `make run` then open http://localhost:8080 ; stop with `make stop`.
+- Run only one local preview of this site at a time. Always replace a running preview with the latest build at the same URL. Rebuild in place when possible, or stop the existing preview before starting its replacement. Never start a second preview on another port.
+- If no preview is running, use `make run` and open http://localhost:8080. Stop that preview with `make stop`.
 - Clean generated output: `make clean`. Avoid running toolchain directly outside docker.
 
 ## Generated files (do not commit)

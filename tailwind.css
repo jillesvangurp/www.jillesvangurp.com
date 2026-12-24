@@ -220,6 +220,59 @@
     }
   }
 
+  .profile + #main-content {
+    & h2 {
+      display: flex;
+      align-items: center;
+      gap: .75em;
+      clear: both;
+    }
+
+    & h2::after {
+      content: "";
+      flex: 1;
+      border-top: 1px solid #cedce9;
+    }
+
+    & #consulting + ul {
+      padding: 1em 1.25em 1em 2.4em;
+      border-radius: .625rem;
+      background: #eaf3fa;
+    }
+
+    & dl {
+      display: grid;
+      gap: .2em 1.5em;
+    }
+
+    & dt, & .projects li > a:first-child {
+      color: #132f49;
+      font-weight: 650;
+    }
+
+    & dt:not(:first-child) { margin-top: .8em; }
+
+    & .projects ul {
+      display: grid;
+      gap: 1.25em 2em;
+      padding: 0;
+      list-style: none;
+    }
+
+    & .projects li { margin: 0; }
+    & .projects li > a:first-child { color: #08649e; font-size: 1.1em; }
+
+    @container (min-width: 40rem) {
+      & dl {
+        grid-template-columns: 12em 1fr;
+        row-gap: 1em;
+      }
+
+      & dt:not(:first-child) { margin-top: 0; }
+      & .projects ul { grid-template-columns: 1fr 1fr; }
+    }
+  }
+
   footer {
     border-top: 1px solid #dae4ed;
     padding: 1rem var(--gutter) 1.5rem;

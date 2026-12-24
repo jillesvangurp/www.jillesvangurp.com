@@ -1,5 +1,6 @@
 #! /usr/bin/env bash
 
+articles=$(find articles -type f -exec basename {} .md \; | sort -ur | head -n 20)
 feedbegin=`cat <<EOF
 <?xml version="1.0" encoding="utf-8"?>
 
@@ -8,14 +9,14 @@ feedbegin=`cat <<EOF
 	<title>Jilles van Gurp's blog</title>
 	<link href="https://www.jillesvangurp.com/atom.xml" rel="self" />
 	<link href="https://www.jillesvangurp.com/" />
-	<updated>2003-12-13T18:30:02Z</updated>
+	<updated>${articles:0:10}T12:00:00Z</updated>
 EOF
 `
 
 echo "$feedbegin" > public/atom.xml
 printf "\n" >> public/atom.xml
 
-for name in $(find articles -type f -exec basename {} \; | sort -ur | sed 's/\.md//' | head -n 20); do
+for name in $articles; do
   year=$(echo $name | sed -E 's/([0-9]{4})-([0-9]{2})-([0-9]{2})-(.*)/\1/')
   month=$(echo $name | sed -E 's/([0-9]{4})-([0-9]{2})-([0-9]{2})-(.*)/\2/')
   day=$(echo $name | sed -E 's/([0-9]{4})-([0-9]{2})-([0-9]{2})-(.*)/\3/')
