@@ -61,6 +61,10 @@
 
   #outer { container-type: inline-size; }
 
+  @media (width < 68rem) {
+    .with-sidebar > aside { display: none; }
+  }
+
   @media (min-width: 68rem) {
     .with-sidebar {
       max-width: calc(73rem + var(--gap));
@@ -72,7 +76,7 @@
 
   @media (max-width: 40rem) {
     body { width: 100%; margin-block: .375rem 0; }
-    #outer, aside { border-radius: 0; }
+    #outer { border-radius: 0; }
   }
 
   /* Keep the navigation responsive to the panel, including beside the archive. */

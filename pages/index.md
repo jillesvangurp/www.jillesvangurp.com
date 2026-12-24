@@ -25,6 +25,8 @@ In my experience, figuring out what to do about them often involves looking at h
 
 I'm fairly opinionated and tend to tell people what I think. Occasionally that involves advising them against doing something they were planning to spend a lot of money on.
 
+As a search consultant I've worked with **SoundCloud**, **Bertelsmann Group**, **BCG Digital Ventures**, **Nokia Bell Labs** and quite a few smaller companies. I've also mentored startup founders through Techstars and in my Berlin network.
+
 I offer consulting services through [XYZ by FORMATION](https://formationxyz.com/). Feel free to [get in touch](#contact) if you'd like to have a chat.
 
 ## About me
@@ -38,8 +40,6 @@ In 2014 we sold Localstream to Linko, a company [Mikko Alasaarela](https://alasa
 I met [Ian Hannigan](https://www.linkedin.com/in/ianhannigan/) through Mark around 2016. In 2020 I joined Ian at **FORMATION** to help figure out what to build and how to build it. I ended up doing quite a bit of the building myself.
 
 One of the first things we did was map the Bosch Startup Harbour building in Berlin and experiment with indoor positioning. So, twelve years after that shopping mall demo, I was back to working on indoor maps and search. These days we help people find things like tools and equipment on factory floors.
-
-As a search consultant I've worked with **SoundCloud**, **Bertelsmann Group**, **BCG Digital Ventures**, **Nokia Bell Labs** and quite a few smaller companies. I've also mentored startup founders through Techstars and in my Berlin network.
 
 ## Skills
 
