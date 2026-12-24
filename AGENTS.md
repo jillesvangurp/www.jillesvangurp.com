@@ -1,24 +1,28 @@
 # AGENTS
 
-## Development workflow
+## Build workflow (docker only)
+- Prereq: Docker running. No local Node/Pandoc installs are needed; all tooling runs inside containers.
+- Build tool image once (or after edits in `docker/`): `make docker`.
+- Full site rebuild: `make all` (invokes dockerized pandoc/postcss/tailwind) and writes output to `public/`.
+- Preview locally: `make run` then open http://localhost:8080 ; stop with `make stop`.
+- Clean generated output: `make clean`. Avoid running toolchain directly outside docker.
 
-- tooling is docker base, which may not work in agent CI containers
-- Run `make all` after changes to rebuild the site and ensure there are no errors.
-- `public/`, `style.css`, and `highlighting.css` are generated; never commit these.
-- Use `make clean` to remove generated files if needed.
+## Generated files (do not commit)
+- `public/`, `style.css`, `highlighting.css` are build artifacts and must stay untracked.
+- `node_modules/` may appear during `make minify`; it is removed in the target and should never be committed.
 
-## Content
-
-- Blog posts live in `articles/` and must be named `YYYY-MM-DD-title.md` for proper sorting.
+## Content rules
+- Blog posts live in `articles/` and must be named `YYYY-MM-DD-title.md` for correct sorting.
 - Markdown pages live in `pages/`.
-- Use two spaces for indentation and end files with a newline.
-- Markdown flavor is the github one and pandoc is used to transform it
+- Use GitHub-flavored Markdown, two-space indentation, and end each file with a newline.
 
 ## Styling
+- Tailwind 4.x with PostCSS/autoprefixer; do not reintroduce Tailwind 3.x conventions or config.
+- CSS source is `tailwind.css`; final bundle emitted during `make all`.
 
-- Styling uses tailwind version 4.x and postcss.
-- Don't re-introduce things for legacy tailwind 3.x
+## Deployment
+- Default deploy target uses Cloudflare Pages: `make deploy` (requires `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in env or `~/.cloudflare`).
 
 ## Pull requests
-
-- Verify a clean working tree with `git status`.
+- Always run `make all` before opening a PR to ensure the dockerized build succeeds.
+- Keep working tree clean: check with `git status` and ensure no generated artifacts are staged.
