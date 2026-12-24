@@ -9,21 +9,15 @@ description: I'm the CTO of FORMATION in Berlin. I write about software engineer
 
 I've been building software, search engines, companies and teams for over two decades. These days, I spend most of my time at FORMATION, a Berlin-based technology company I've helped build from the ground up since 2020.
 
-I also help companies figure out what to do with AI and how to improve their search technology. Increasingly, these turn out to be very closely related topics.
-
-I write about these and other things that interest me on [my blog](/blog/index.html).
+I also [consult](#consulting) on search and AI. I write about both and whatever else interests me on [my blog](/blog/index.html).
 
 ## Consulting
 
-- Are you spending money on AI and wondering what you're getting out of it?
-- Are your customers struggling to find products you actually sell?
-- Are your employees wasting time looking for information you already have?
+I help companies **improve their search engines**. If your best-selling product shows up on page ten when people search for it by name, I can tell you why and help your developers fix it. I also use queries from your search logs to set up automated tests so your team can spot when fixing one query breaks a dozen others.
 
-These are the kinds of problems I enjoy working on.
+I build **searchable knowledge bases and AI assistants**. For example, if you respond to a lot of tenders, your team can stop digging through old bids for answers. I can set up an assistant to find those answers and draft a response using your current product documentation, with links to the sources.
 
-In my experience, figuring out what to do about them often involves looking at how a company organizes its work, who makes decisions and what the business is actually trying to achieve. The technology is usually the easy part.
-
-I'm fairly opinionated and tend to tell people what I think. Occasionally that involves advising them against doing something they were planning to spend a lot of money on.
+I also help you decide **what's worth automating**. In this case, I'd sit down with the people writing the bids and time the whole job, including checking and correcting the draft. If I think you'd be wasting your money, I'll tell you.
 
 As a search consultant I've worked with **SoundCloud**, **Bertelsmann Group**, **BCG Digital Ventures**, **Nokia Bell Labs** and quite a few smaller companies. I've also mentored startup founders through Techstars and in my Berlin network.
 
