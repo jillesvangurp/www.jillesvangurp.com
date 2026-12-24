@@ -324,3 +324,46 @@
   #main-content pre.sourceCode { overflow-x: auto; }
   #main-content code span:is(.an, .co, .cv, .in, .wa) { color: #386976; }
 }
+
+@layer components {
+  .journey-map {
+    width: 100%;
+    border-radius: .75rem;
+    border: 1px solid #9bbdd7;
+    font-size: 20px;
+    font-weight: 650;
+    fill: #132f49;
+
+    & .region {
+      font-size: .73em;
+      letter-spacing: .12em;
+      fill: #415e7a;
+    }
+
+    & .route {
+      fill: none;
+      stroke: #0871b5;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-dasharray: 6 6;
+    }
+
+    & a {
+      text-decoration: none;
+      dominant-baseline: central;
+    }
+
+    & a path { stroke: #132f49; stroke-width: 2; }
+    & circle { fill: #132f49; stroke: white; stroke-width: 1.5; }
+    & circle + text { fill: white; text-anchor: middle; font-size: .83em; }
+    & a text:last-child { paint-order: stroke; stroke: #f9fafb; stroke-width: 5; }
+    & a:is(:hover, :focus) circle { fill: #08649e; }
+    & a:is(:hover, :focus) text:last-child { fill: #08649e; text-decoration: underline; }
+
+    @container (width < 45rem) {
+      font-size: 29px;
+      & g circle { r: 21px; }
+      & .route { stroke-width: 4; }
+    }
+  }
+}

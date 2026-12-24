@@ -25,15 +25,13 @@ I offer consulting services through [XYZ by FORMATION](https://formationxyz.com/
 
 ## About me
 
-I started out as a [software engineering researcher](/publications.html). At **Nokia Research** in Helsinki I worked on demos of location-based services. In 2008 we built [one for a shopping mall](/blog/2008-10-09-local-interaction-demo-on-youtube) with indoor maps, positioning and search powered by Lucene. All in a mobile web browser.
+I started out as a [software engineering researcher](/publications.html) and got my PhD at the University of Groningen. At **Nokia Research** I worked on [indoor maps and search](/blog/2008-10-09-local-interaction-demo-on-youtube). I later helped build the backend for places and search at **Nokia Maps** (now HERE).
 
-I moved to Berlin to work on the backend for places and search at **Nokia Maps** (now HERE). In 2012 my colleague [Mark MacMahon](https://markmacmahon.com/) and I left Nokia to start [Localstream](/blog/2014-02-01-localstream-and-linko). We wanted to make it easy to find out what people were writing on the web about, say, the street you live on.
+In 2012 [Mark MacMahon](https://markmacmahon.com/) and I left Nokia to start [Localstream](/blog/2014-02-01-localstream-and-linko), a search engine for finding web content about specific streets and neighbourhoods. We sold the company to Linko in 2014. Linko became **Inbot**, where I was CTO until 2018.
 
-In 2014 we sold Localstream to Linko, a company [Mikko Alasaarela](https://alasaarela.com/) had co-founded. Linko later became Inbot, where I was CTO until 2018.
+In 2020 I joined [Ian Hannigan](https://www.linkedin.com/in/ianhannigan/) at **FORMATION** to help figure out what to build and how to build it. I ended up doing quite a bit of the building myself. These days we help people find tools and equipment on factory floors.
 
-I met [Ian Hannigan](https://www.linkedin.com/in/ianhannigan/) through Mark around 2016. In 2020 I joined Ian at **FORMATION** to help figure out what to build and how to build it. I ended up doing quite a bit of the building myself.
-
-One of the first things we did was map the Bosch Startup Harbour building in Berlin and experiment with indoor positioning. So, twelve years after that shopping mall demo, I was back to working on indoor maps and search. These days we help people find things like tools and equipment on factory floors.
+For a more personal account of how I ended up in Berlin, complete with a map, see [From Breda to Berlin](/biography.html).
 
 ## Skills
 
