@@ -192,14 +192,42 @@
     & li::marker { color: #3977a5; }
 
     & blockquote {
-      border-left: .2rem solid #86b6d7;
-      padding-left: 1em;
-      color: #415770;
+      margin-block: 1.5em;
+      padding: .2em 0 .2em clamp(1rem, 3cqi, 1.5rem);
+      border-inline-start: .2rem solid #70a6ca;
+      color: #294762;
+      font-size: 1.1em;
+      font-style: italic;
+      line-height: 1.5;
     }
 
     & blockquote > * + * { margin-top: 1em; }
+    & blockquote :is(code, em) { font-style: normal; }
+    & blockquote p:has(.attribution) { text-wrap: balance; }
+
+    & blockquote .attribution {
+      display: block;
+      margin-top: .55em;
+      font-size: .82em;
+      font-style: normal;
+      color: #50647a;
+    }
 
     & :is(img, iframe) { max-width: 100%; margin-inline: auto; }
+    & .side-illustration {
+      display: block;
+      max-width: 22rem;
+      margin-inline: auto;
+
+      @container (min-width: 42rem) {
+        float: right;
+        width: 42%;
+        margin: .25em 0 1em 1.5em;
+      }
+
+      & img { border-radius: .75rem; }
+    }
+
     & iframe { aspect-ratio: 16 / 9; height: auto; }
     & iframe[src*="docs.google.com/presentation"] { aspect-ratio: 480 / 389; }
     & figcaption { margin-top: .5rem; font-size: .875em; color: #50647a; }
